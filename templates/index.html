@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>AI 写作结构与表达分析平台</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; padding-top: 50px; }
+        .container { max-width: 800px; }
+        .card { box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 class="text-center mb-4">🤖 AI 写作结构与表达分析平台</h2>
+        <div class="card p-4">
+            <form action="/analyze" method="POST">
+                <div class="mb-3">
+                    <label for="text" class="form-label">请输入英文文本：</label>
+                    <textarea class="form-control" id="text" name="text" rows="10" placeholder="在此粘贴您的英文文章..."></textarea>
+                </div>
+                {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+                {% endif %}
+                <button type="submit" class="btn btn-primary w-100">开始分析</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
